@@ -7,7 +7,17 @@
 */
 
 function inverseRobot(robot) {
-  // write code here
+  const newRobot = {};
+
+  for (const char in robot) {
+    if (robot[char] in newRobot) {
+      return null;
+    }
+
+    newRobot[robot[char]] = char;
+  }
+
+  return newRobot;
 }
 
 module.exports = inverseRobot;
