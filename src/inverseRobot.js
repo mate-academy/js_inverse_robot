@@ -7,7 +7,17 @@
 */
 
 function inverseRobot(robot) {
-  // write code here
+  const repairRobot = {};
+
+  for (const key in robot) {
+    if (robot[key] in repairRobot) {
+      return null;
+    } else {
+      repairRobot[robot[key]] = key;
+    }
+  }
+
+  return repairRobot;
 }
 
 module.exports = inverseRobot;
