@@ -7,7 +7,15 @@
 */
 
 function inverseRobot(robot) {
-  // write code here
+  for (const key in robot) {
+    if (robot[robot[key]] !== undefined) {
+      return null;
+    }
+    robot[robot[key]] = key;
+    delete robot[key];
+  }
+
+  return robot;
 }
 
 module.exports = inverseRobot;
