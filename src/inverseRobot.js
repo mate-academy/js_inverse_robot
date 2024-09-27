@@ -7,7 +7,17 @@
 */
 
 function inverseRobot(robot) {
-  // write code here
+  const mirror = {};
+
+  for (const key in robot) {
+    if (robot[key] in mirror) {
+      return null;
+    }
+
+    mirror[robot[key]] = key;
+  }
+
+  return mirror;
 }
 
 module.exports = inverseRobot;
