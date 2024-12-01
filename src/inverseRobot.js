@@ -7,7 +7,19 @@
 */
 
 function inverseRobot(robot) {
-  // write code here
+  const values = Object.values(robot);
+
+  if (new Set(values).size !== values.length) {
+    return null;
+  }
+
+  const invRobot = {};
+
+  Object.keys(robot).forEach(key => {
+    invRobot[robot[key]] = key;
+  });
+
+  return invRobot;
 }
 
 module.exports = inverseRobot;
